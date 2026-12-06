@@ -28,7 +28,8 @@ def is_stale(last_iso: str | None, now: datetime, results_due_iso: str | None = 
     last = datetime.fromisoformat(last_iso.replace("Z", "+00:00")) if last_iso else None
     if results_due_iso and last is not None:      # αποτελέσματα που εκκρεμούν (ισχύει όλο το 24ωρο)
         due = datetime.fromisoformat(results_due_iso.replace("Z", "+00:00")) + timedelta(minutes=10)
-        if now >= due and (last < due or now - last > timedelta(minutes=30)):
+        # 6/12/2026: ένα νέο daily για αποτελέσματα το πολύ κάθε 75' (πριν: κάθε 45' όσο τελείωναν αγώνες → ~7 extra daily το βράδυ)· τα live αποτελέσματα φαίνονται ήδη στη live σελίδα
+        if now >= due and now - last > timedelta(minutes=75):
             return True, f"τελείωσαν αγώνες ({due.astimezone(TZ):%H:%M}) και τα αποτελέσματα δεν έχουν μπει"
     if local.hour * 60 + local.minute < 6 * 60 + 5:
         return False, "πριν τις 06:05: δεν περιμένουμε νέα σελίδα"
