@@ -10,6 +10,7 @@
   - ΑΠΟΤΕΛΕΣΜΑΤΑ ΕΚΚΡΕΜΟΥΝ: έχουν τελειώσει αγώνες δελτίων (`results_due` στο last_run.json) και η τελευταία εκτέλεση
     έγινε πριν από αυτό (ή πριν από πάνω από 30'), οπότε τα ✅/❌ δεν έχουν μπει στη βάση.
 Το πρώτο έλεγχος (πριν τις 06:05) ΔΕΝ ισχύει όταν εκκρεμούν αποτελέσματα: τα βραδινά/νυχτερινά ματς (π.χ. NBA) τελειώνουν τα ξημερώματα.
+  - ΜΕΤΑ τις 09:05 και η τελευταία εκτέλεση έγινε πριν τις 09:00 (δεν έχουν βγει τα κύρια δελτία).
 Φρέσκια: exit 0. Χρήση: python -m betbot.freshness [διαδρομή last_run.json]
 """
 from __future__ import annotations
@@ -35,6 +36,11 @@ def is_stale(last_iso: str | None, now: datetime, results_due_iso: str | None = 
         return True, "δεν υπάρχει καταγραφή τελευταίας εκτέλεσης"
     if last.astimezone(TZ).date() != local.date():
         return True, f"τελευταία εκτέλεση {last.astimezone(TZ):%d/%m %H:%M} (άλλη μέρα)"
+    # ΚΥΡΙΑ ΔΕΛΤΙΑ: βγαίνουν μόνο από τις 09:00 (slip.main_from_hour). Αν είναι πια ≥09:05 και η τελευταία εκτέλεση έγινε ΠΡΙΝ τις 09:00
+    # (π.χ. το πρωινό των 07:40), τα κύρια δελτία της ημέρας δεν έχουν βγει ακόμα -> ξεπερασμένη (5-6/12/2026: χάθηκε το προγραμματισμένο daily των
+    # 09:07 και οι φύλακες δεν το πρόσεξαν, οπότε δεν βγήκαν δελτία ως το μεσημέρι).
+    if local.hour * 60 + local.minute >= 9 * 60 + 5 and last.astimezone(TZ) < local.replace(hour=9, minute=0, second=0, microsecond=0):
+        return True, f"τα κύρια δελτία (από τις 09:00) δεν έχουν βγει: τελευταία εκτέλεση {last.astimezone(TZ):%H:%M}"
     age = now - last
     if age > timedelta(hours=10) and local.hour < 23:
         return True, f"τελευταία εκτέλεση πριν από {age.total_seconds() / 3600:.0f} ώρες"
