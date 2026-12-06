@@ -35,6 +35,8 @@ def actual(db, l):
         return None
     M = l["market"]
     if M in ("OU", "TOTAL"):
+        if m["home_score"] is None or m["away_score"] is None:      # ο αγώνας δεν έχει τελειώσει (ή ακυρώθηκε)
+            return None
         return m["home_score"] + m["away_score"]
     if M in ("CORNERS", "CARDS", "THROWINS"):
         col = {"CORNERS": "corners", "CARDS": "yellow", "THROWINS": "throw_ins"}[M]
@@ -100,7 +102,7 @@ def main(argv):
             print(f"{key[0]:15}{key[1]:6} n={n:4} νίκες={w / n:5.1%} αναμ.={e / n:5.1%} z={z:+.1f}{flag}")
     print(f"\n== 3) χαμένα σκέλη τελευταίων {days} ημερών (πραγματικό vs γραμμή)")
     import datetime
-    cut = (datetime.datetime.utcnow() - datetime.timedelta(days=days)).strftime("%Y-%m-%d")
+    cut = (datetime.datetime.now(datetime.timezone.utc) - datetime.timedelta(days=days)).strftime("%Y-%m-%d")
     for l, v, mg in sorted(rows, key=lambda r: (db.get_match(r[0]["match_id"]) or {"kickoff": ""})["kickoff"]):
         m = db.get_match(l["match_id"])
         if m["kickoff"] >= cut and l["result"] == "lost":
