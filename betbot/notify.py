@@ -13,7 +13,7 @@ from .paper import CAT_NAME, TIER_NAME, split_list_name
 from .util import iso, log, slip_day, sport_day
 
 NS = "notified"
-DEFAULT_URL = "https://kostmarga.github.io/Betbot/"
+DEFAULT_URL = "https://olatalive2.github.io/Betbot/"
 
 
 def _fmt_slip(s, tz) -> str:

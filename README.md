@@ -4,10 +4,10 @@
 
 | | |
 |---|---|
-| 🎯 **Η σελίδα με τα δελτία της ημέρας** | **https://kostmarga.github.io/Betbot/** |
-| 🔴 Live (πορεία των δελτίων, ανανέωση κάθε ~10 λεπτά) | https://kostmarga.github.io/Betbot/live.html |
-| 📊 Backtest (πώς πήγαιναν τα μοντέλα στο παρελθόν) | https://kostmarga.github.io/Betbot/backtest.md |
-| ▶️ Χειροκίνητο τρέξιμο του bot (κουμπί «Run workflow») | https://github.com/kostmarga/Betbot/actions/workflows/daily.yml |
+| 🎯 **Η σελίδα με τα δελτία της ημέρας** | **https://olatalive2.github.io/Betbot/** |
+| 🔴 Live (πορεία των δελτίων, ανανέωση κάθε ~10 λεπτά) | https://olatalive2.github.io/Betbot/live.html |
+| 📊 Backtest (πώς πήγαιναν τα μοντέλα στο παρελθόν) | https://olatalive2.github.io/Betbot/backtest.md |
+| ▶️ Χειροκίνητο τρέξιμο του bot (κουμπί «Run workflow») | https://github.com/olatalive2/Betbot/actions/workflows/daily.yml |
 
 Η σελίδα ανανεώνεται αυτόματα το πρωί (από ~06:07, με 3 προσπάθειες) και το απόγευμα (2 προσπάθειες) ώρα Ελλάδας. Το GitHub μπορεί να καθυστερήσει τα προγραμματισμένα τρεξίματα· αν η ώρα ενημέρωσης στη σελίδα είναι παλιά, άνοιξε το τελευταίο link → **Run workflow**.
 
@@ -42,7 +42,7 @@ H2H, απουσίες, διαιτητής, κίνηση απόδοσης.
    Repository access: *Only select repositories* → `Betbot`. Permissions → Repository → **Actions: Read and write** (τίποτα άλλο). Λήξη: 1 χρόνο. Αντίγραψε το token.
    ⚠️ Μην το γράψεις ΠΟΥΘΕΝΑ εκτός από το επόμενο βήμα (ούτε σε αρχεία του repo, ούτε στη συνομιλία· το repo είναι public).
 2. **cron-job.org** (δωρεάν λογαριασμός) → *Create cronjob*:
-   - URL: `https://api.github.com/repos/kostmarga/Betbot/actions/workflows/live.yml/dispatches`
+   - URL: `https://api.github.com/repos/olatalive2/Betbot/actions/workflows/live.yml/dispatches`
    - Schedule: κάθε 10 λεπτά
    - Advanced → Request method: **POST** · Request body: `{"ref":"main"}`
    - Headers: `Authorization: Bearer <το token>` · `Accept: application/vnd.github+json` · `X-GitHub-Api-Version: 2022-11-28` · `Content-Type: application/json`

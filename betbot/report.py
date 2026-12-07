@@ -380,7 +380,7 @@ function update() {
   if (line && document.querySelector('.chip[data-chip]')) line.innerHTML = 'Σήμερα: <b class="ok">✅ ' + tally.won + '</b> πέρασαν · <b class="ko">❌ ' + tally.lost + '</b> δεν πέρασαν · ⚽ <b>' + tally.live + '</b> παίζονται · 🏁 <b>' + tally.wait + '</b> περιμένω αποτέλεσμα · ⏳ <b>' + tally.pending + '</b> δεν ξεκίνησαν';
   // γραμμή κατάστασης (μόνο όταν έχει νόημα): τι συμβαίνει αυτή τη στιγμή και αν ο browser φτάνει στο ESPN
   const S = B.status(), ls = document.getElementById('livestat'); if (!ls) return;
-  const link = ' <a href="https://github.com/kostmarga/Betbot/actions/workflows/daily.yml"><b>Ανανέωση αποτελεσμάτων →</b></a>';
+  const link = ' <a href="https://github.com/olatalive2/Betbot/actions/workflows/daily.yml"><b>Ανανέωση αποτελεσμάτων →</b></a>';
   const blocked = !S.browserOk && S.lastErr;
   if (tally.live) ls.innerHTML = '🔴 ' + tally.live + ' δελτία με αγώνες που παίζονται· ενημερώνεται κάθε 2 λεπτά' + (blocked ? ' · ⚠️ δεν φτάνω στο ESPN από τη συσκευή σου, δείχνω εκτίμηση από την ώρα.' + link : '');
   else if (tally.wait) ls.innerHTML = blocked ? ('⚠️ Δεν μπόρεσα να φέρω τα τελικά αποτελέσματα από τη συσκευή σου. Δείχνω ό,τι ήξερε το bot στην τελευταία εκτέλεση.' + link) : '🏁 Περιμένω τα τελικά αποτελέσματα· ελέγχω κάθε 2 λεπτά.';
@@ -402,7 +402,7 @@ if (ban && (day(GEN) !== day(NOW) || ageH > 10)) {
   const when = GEN.toLocaleString('el-GR', {timeZone: 'Europe/Athens', day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit', hour12: false});
   ban.hidden = false;
   ban.innerHTML = '⚠️ <b>Η σελίδα είναι ξεπερασμένη</b>: ενημερώθηκε ' + when + ' (πριν ' + Math.round(ageH) + ' ώρες). Το GitHub καθυστερεί τα προγραμματισμένα τρεξίματα. ' +
-    '<a href="https://github.com/kostmarga/Betbot/actions/workflows/daily.yml">▶️ Πάτα εδώ → Run workflow για να τρέξει τώρα</a>';
+    '<a href="https://github.com/olatalive2/Betbot/actions/workflows/daily.yml">▶️ Πάτα εδώ → Run workflow για να τρέξει τώρα</a>';
 }
 // 3) Κάθε 5' ελέγχουμε αν υπάρχει νεότερη έκδοση και ΜΟΝΟ τότε ανανεώνουμε
 async function checkNew() {
@@ -1156,7 +1156,7 @@ CAL_JS = """
         tk=(k||'').trim();try{localStorage.setItem('betbot_gh',tk);}catch(e){}}
       if(!tk){self.msg(el,'μόνο σε αυτή τη συσκευή');return;}
       self.msg(el,'αποστολή…');
-      fetch('https://api.github.com/repos/kostmarga/Betbot/actions/workflows/odds.yml/dispatches',{method:'POST',headers:{'Authorization':'Bearer '+tk,'Accept':'application/vnd.github+json','Content-Type':'application/json'},body:JSON.stringify({ref:'main',inputs:{id:id,odds:v?String(v):''}})})
+      fetch('https://api.github.com/repos/olatalive2/Betbot/actions/workflows/odds.yml/dispatches',{method:'POST',headers:{'Authorization':'Bearer '+tk,'Accept':'application/vnd.github+json','Content-Type':'application/json'},body:JSON.stringify({ref:'main',inputs:{id:id,odds:v?String(v):''}})})
         .then(function(r){self.msg(el,r.status===204?'συγχρονίστηκε ✓ (στις άλλες συσκευές σε 1–2 λεπτά)':'δεν στάλθηκε ('+r.status+'): έλεγξε το κλειδί');})
         .catch(function(){self.msg(el,'δεν στάλθηκε (δίκτυο)');});},
     pull:function(){var self=this;fetch('odds_user.json?t='+Date.now()).then(function(r){return r.ok?r.json():{};}).then(function(rm){
