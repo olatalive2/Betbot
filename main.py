@@ -70,6 +70,12 @@ def build_models(db, cfg, ctx, now, notes):
             log.info("Μοντέλο %s: %d αγώνες", metric, models["counts"][metric].n_rows)
         except Exception as e:
             notes.append((f"μοντέλο {metric}", False, str(e)))
+    models["extra"] = {}                 # σουτ / σουτ στην εστία: μόνο για την καρτέλα «Αγώνες», ΔΕΝ μπαίνουν σε δελτία
+    for metric in ("shots", "sot"):
+        try:
+            models["extra"][metric] = CountModel(metric, cfg["models"]["counts"], ctx.aliases).fit(ts, now)
+        except Exception as e:
+            notes.append((f"μοντέλο {metric}", False, str(e)))
     try:
         models["players"] = PlayerModel(cfg["models"]["players"], ctx.aliases).fit(db.player_stats(since=since), now)
     except Exception as e:
@@ -787,7 +793,13 @@ def main(argv=None):
             _cr.refresh(cfg, os.path.join(cfg["reports_dir"], "crests.json"))
     except Exception as e:
         log.warning("crests: %s", e)
-    page = report.render_html(cfg, now, lists, cands, moves, hist, notes, clv, plan, goals, st, cidx, paper, tier_lists, inplay_pri, hlt)
+    try:
+        from betbot import matchpage as _mpg
+        mp_html = _mpg.build(cands, cfg, now, models)
+    except Exception as e:     # η καρτέλα αγώνων δεν πρέπει να ρίχνει τη σελίδα
+        log.warning("Καρτέλα αγώνων: %s", e)
+        mp_html = None
+    page = report.render_html(cfg, now, lists, cands, moves, hist, notes, clv, plan, goals, st, cidx, paper, tier_lists, inplay_pri, hlt, matches_html=mp_html)
     path = report.write_page(cfg["reports_dir"], now, page)
     log.info("Αναφορά: %s", path)
     try:    # πότε έτρεξε τελευταία φορά το bot (το διαβάζει το live workflow για να δει αν η σελίδα είναι ξεπερασμένη)
